@@ -1,0 +1,40 @@
+# =============================================================================
+# Deployment : 2 pods Nginx qui servent la page du ConfigMap.
+# Pour la démo GitOps : passer "replicas" de 2 à 3 sur GitHub.
+# =============================================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gitops-web
+  labels:
+    app: gitops-web
+spec:
+  replicas: 2                          # nombre de pods voulu (modifiable depuis Git)
+  selector:
+    matchLabels:
+      app: gitops-web
+  template:
+    metadata:
+      labels:
+        app: gitops-web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:stable-alpine
+          ports:
+            - name: http
+              containerPort: 80
+          volumeMounts:
+            - name: page
+              mountPath: /usr/share/nginx/html   # la page vient du ConfigMap
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+      volumes:
+        - name: page
+          configMap:
+            name: gitops-page          # le fichier index.html du ConfigMap

@@ -1,0 +1,15 @@
+# =============================================================================
+# ConfigMap : contenu de la page web, versionné dans Git.
+# Pour la démo GitOps : modifier le texte (version 1 -> version 2) sur GitHub,
+# ArgoCD applique la modification tout seul dans le cluster.
+# =============================================================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gitops-page
+data:
+  index.html: |
+    <meta charset="utf-8">
+    <h1>Démo GitOps - ArgoCD</h1>
+    <p>Cette page est déployée automatiquement par ArgoCD depuis GitHub.</p>
+    <p><b>Version 1</b></p>
