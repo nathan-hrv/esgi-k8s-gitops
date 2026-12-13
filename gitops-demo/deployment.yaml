@@ -9,7 +9,7 @@ metadata:
   labels:
     app: gitops-web
 spec:
-  replicas: 2                          # nombre de pods voulu (modifiable depuis Git)
+  replicas: 3                          # nombre de pods voulu (modifiable depuis Git)
   selector:
     matchLabels:
       app: gitops-web
